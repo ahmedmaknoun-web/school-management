@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نظام إدارة المدرسة — لوحة تحكم الطلاب</title>
+<title>Al-Noor School — Student Management Dashboard</title>
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --ink:#17203a; --muted:#6b7694; --line:#e5e9f4;
@@ -21,7 +21,7 @@
   .logo .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#f97316);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 18px rgba(0,0,0,.25)}
   .logo h1{font-size:19px;margin:0;line-height:1.25}
   .logo p{margin:2px 0 0;font-size:12px;color:#c7d2fe}
-  .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border:0;color:#e0e7ff;padding:12px 14px;border-radius:12px;font-weight:600;transition:.15s}
+  .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:transparent;border:0;color:#e0e7ff;padding:12px 14px;border-radius:12px;font-weight:600;transition:.15s}
   .nav-btn:hover{background:rgba(255,255,255,.12)}
   .nav-btn.active{background:#fff;color:#312e81}
   .side-foot{margin-top:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;font-size:13px;line-height:1.7}
@@ -62,14 +62,14 @@
   .donut .hole b{font-size:24px;display:block}
   .donut .hole span{font-size:11px;color:var(--muted)}
   .legend{font-size:14px;line-height:2}
-  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:7px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:7px}
   /* Filters + table */
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
   .toolbar input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
   .toolbar select{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;min-width:760px}
-  th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+  th,td{padding:12px 10px;text-align:start;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
   th{color:var(--muted);font-size:13px;background:#f8faff}
   tr:hover td{background:#fafbff}
   .student{display:flex;align-items:center;gap:11px}
@@ -110,7 +110,7 @@
   .modal-actions{display:flex;gap:10px;margin-top:22px}
   .modal-actions .btn{flex:1}
   /* Toast */
-  .toast{position:fixed;bottom:22px;right:22px;background:#17203a;color:#fff;padding:14px 20px;border-radius:13px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
+  .toast{position:fixed;bottom:22px;inset-inline-end:22px;background:#17203a;color:#fff;padding:14px 20px;border-radius:13px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
   .toast.show{opacity:1;transform:none}
   .view{display:none}.view.active{display:block}
   @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
@@ -131,46 +131,47 @@
   <aside class="sidebar">
     <div class="logo">
       <div class="mark">🎓</div>
-      <div><h1>مدرسة النور</h1><p>نظام إدارة الطلاب</p></div>
+      <div><h1 data-i18n="schoolName">Al-Noor School</h1><p data-i18n="schoolSub">Student management system</p></div>
     </div>
-    <button class="nav-btn active" data-view="dashboard">📊 لوحة المعلومات</button>
-    <button class="nav-btn" data-view="students">👩‍🎓 الطلاب</button>
-    <button class="nav-btn" data-view="attendance">✅ الحضور اليوم</button>
-    <button class="nav-btn" data-view="grades">🏆 النتائج والتفوق</button>
-    <div class="side-foot">💾 تُحفظ كل البيانات تلقائيًا في هذا الجهاز.<br>يمكنك تصديرها <b>CSV</b> في أي وقت.</div>
+    <button class="nav-btn active" data-view="dashboard" data-i18n="navDashboard">📊 Dashboard</button>
+    <button class="nav-btn" data-view="students" data-i18n="navStudents">👩‍🎓 Students</button>
+    <button class="nav-btn" data-view="attendance" data-i18n="navAttendance">✅ Today's attendance</button>
+    <button class="nav-btn" data-view="grades" data-i18n="navGrades">🏆 Results &amp; honours</button>
+    <div class="side-foot" data-i18n-html="sideFoot">💾 All data is saved automatically on this device.<br>You can export it as <b>CSV</b> at any time.</div>
   </aside>
 
   <main class="main">
     <div class="topbar">
       <div>
-        <h2 id="pageTitle">لوحة المعلومات</h2>
+        <h2 id="pageTitle">Dashboard</h2>
         <p id="todayLine"></p>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" id="exportBtn">⬇️ تصدير CSV</button>
-        <button class="btn btn-ghost" id="resetBtn">↺ بيانات تجريبية</button>
-        <button class="btn btn-primary" id="addBtn">➕ إضافة طالب</button>
+        <button class="btn btn-ghost" id="langBtn" type="button">🌐 عربي</button>
+        <button class="btn btn-ghost" id="exportBtn" data-i18n="exportCsv">⬇️ Export CSV</button>
+        <button class="btn btn-ghost" id="resetBtn" data-i18n="demoData">↺ Demo data</button>
+        <button class="btn btn-primary" id="addBtn" data-i18n="addStudentBtn">➕ Add student</button>
       </div>
     </div>
 
     <!-- Dashboard -->
     <section class="view active" id="view-dashboard">
       <div class="stats">
-        <div class="stat"><div class="icon">👩‍🎓</div><div class="num" id="stTotal">0</div><div class="lbl">إجمالي الطلاب</div><div class="sub" id="stClasses"></div></div>
-        <div class="stat"><div class="icon">✅</div><div class="num" id="stPresent">0</div><div class="lbl">حاضرون اليوم</div><div class="sub" id="stPresentPct"></div></div>
-        <div class="stat"><div class="icon">📈</div><div class="num" id="stAvg">0</div><div class="lbl">المعدل العام</div><div class="sub">من 20 في كل المواد</div></div>
-        <div class="stat"><div class="icon">🏆</div><div class="num" id="stTop">—</div><div class="lbl">الأول على المدرسة</div><div class="sub" id="stTopAvg"></div></div>
+        <div class="stat"><div class="icon">👩‍🎓</div><div class="num" id="stTotal">0</div><div class="lbl" data-i18n="totalStudents">Total students</div><div class="sub" id="stClasses"></div></div>
+        <div class="stat"><div class="icon">✅</div><div class="num" id="stPresent">0</div><div class="lbl" data-i18n="presentToday">Present today</div><div class="sub" id="stPresentPct"></div></div>
+        <div class="stat"><div class="icon">📈</div><div class="num" id="stAvg">0</div><div class="lbl" data-i18n="overallAvg">Overall average</div><div class="sub" data-i18n="avgSub">Out of 20 across all subjects</div></div>
+        <div class="stat"><div class="icon">🏆</div><div class="num" id="stTop">—</div><div class="lbl" data-i18n="topStudent">Top student in the school</div><div class="sub" id="stTopAvg"></div></div>
       </div>
       <div class="grid">
-        <div class="panel"><h3>📚 توزيع الطلاب حسب القسم</h3><div id="classChart"></div></div>
-        <div class="panel"><h3>✅ حضور اليوم</h3><div class="donut-wrap">
-          <div class="donut" id="attDonut"><div class="hole"><div><b id="attPct">0%</b><span>نسبة الحضور</span></div></div></div>
+        <div class="panel"><h3 data-i18n="classDist">📚 Students by class</h3><div id="classChart"></div></div>
+        <div class="panel"><h3 data-i18n="todayAttendance">✅ Today's attendance</h3><div class="donut-wrap">
+          <div class="donut" id="attDonut"><div class="hole"><div><b id="attPct">0%</b><span data-i18n="attendanceRate">Attendance rate</span></div></div></div>
           <div class="legend" id="attLegend"></div>
         </div></div>
       </div>
       <div class="grid">
-        <div class="panel"><h3>📊 توزيع المعدلات</h3><div id="gradeChart"></div></div>
-        <div class="panel"><h3>🏆 أفضل 5 طلاب</h3><ul class="top-list" id="topList"></ul></div>
+        <div class="panel"><h3 data-i18n="gradeDist">📊 Average distribution</h3><div id="gradeChart"></div></div>
+        <div class="panel"><h3 data-i18n="top5">🏆 Top 5 students</h3><ul class="top-list" id="topList"></ul></div>
       </div>
     </section>
 
@@ -178,67 +179,67 @@
     <section class="view" id="view-students">
       <div class="panel">
         <div class="toolbar">
-          <input type="search" id="searchInput" placeholder="🔎 ابحث باسم الطالب أو رقم التسجيل أو ولي الأمر...">
-          <select id="classFilter"><option value="">كل الأقسام</option></select>
+          <input type="search" id="searchInput" data-i18n-ph="searchStudentsPh" placeholder="🔎 Search by student name, ID or guardian...">
+          <select id="classFilter"><option value="" data-i18n="allClasses">All classes</option></select>
           <select id="levelFilter">
-            <option value="">كل المستويات</option>
-            <option value="excellent">ممتاز (16+)</option>
-            <option value="good">جيد (12–16)</option>
-            <option value="weak">يحتاج دعمًا (&lt;12)</option>
+            <option value="" data-i18n="allLevels">All levels</option>
+            <option value="excellent" data-i18n="levelExcellent">Excellent (16+)</option>
+            <option value="good" data-i18n="levelGood">Good (12–16)</option>
+            <option value="weak" data-i18n="levelWeak">Needs support (&lt;12)</option>
           </select>
           <select id="sortSelect">
-            <option value="name">ترتيب: الاسم</option>
-            <option value="avg-desc">ترتيب: المعدل الأعلى</option>
-            <option value="avg-asc">ترتيب: المعدل الأقل</option>
-            <option value="class">ترتيب: القسم</option>
+            <option value="name" data-i18n="sortName">Sort: name</option>
+            <option value="avg-desc" data-i18n="sortAvgDesc">Sort: highest average</option>
+            <option value="avg-asc" data-i18n="sortAvgAsc">Sort: lowest average</option>
+            <option value="class" data-i18n="sortClass">Sort: class</option>
           </select>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>الطالب</th><th>القسم</th><th>ولي الأمر</th><th>المعدل /20</th><th>التقدير</th><th>حضور اليوم</th><th>إجراءات</th></tr></thead>
+          <thead><tr><th data-i18n="thStudent">Student</th><th data-i18n="thClass">Class</th><th data-i18n="thGuardian">Guardian</th><th data-i18n="thAvg">Average /20</th><th data-i18n="thAppreciation">Appreciation</th><th data-i18n="thAttendanceToday">Attendance today</th><th data-i18n="thActions">Actions</th></tr></thead>
           <tbody id="studentsBody"></tbody>
         </table></div>
-        <div class="empty" id="studentsEmpty" hidden><div class="big">🔍</div><p>لا يوجد طالب يطابق البحث. جرّب كلمة أخرى أو أضف طالبًا جديدًا.</p></div>
+        <div class="empty" id="studentsEmpty" hidden><div class="big">🔍</div><p data-i18n="noMatch">No student matches your search. Try another word or add a new student.</p></div>
       </div>
     </section>
 
     <!-- Attendance -->
     <section class="view" id="view-attendance">
       <div class="stats">
-        <div class="stat"><div class="icon">✅</div><div class="num" id="atPresent">0</div><div class="lbl">حاضر</div></div>
-        <div class="stat"><div class="icon">❌</div><div class="num" id="atAbsent">0</div><div class="lbl">غائب</div></div>
-        <div class="stat"><div class="icon">⏰</div><div class="num" id="atLate">0</div><div class="lbl">متأخر</div></div>
-        <div class="stat"><div class="icon">❔</div><div class="num" id="atPending">0</div><div class="lbl">لم يُسجَّل بعد</div></div>
+        <div class="stat"><div class="icon">✅</div><div class="num" id="atPresent">0</div><div class="lbl" data-i18n="lblPresent">Present</div></div>
+        <div class="stat"><div class="icon">❌</div><div class="num" id="atAbsent">0</div><div class="lbl" data-i18n="lblAbsent">Absent</div></div>
+        <div class="stat"><div class="icon">⏰</div><div class="num" id="atLate">0</div><div class="lbl" data-i18n="lblLate">Late</div></div>
+        <div class="stat"><div class="icon">❔</div><div class="num" id="atPending">0</div><div class="lbl" data-i18n="lblPending">Not recorded yet</div></div>
       </div>
       <div class="panel">
         <div class="toolbar">
-          <input type="search" id="attSearch" placeholder="🔎 ابحث عن طالب...">
-          <select id="attClassFilter"><option value="">كل الأقسام</option></select>
-          <button class="btn btn-primary" id="allPresentBtn">✔ تعليم الكل حاضرًا</button>
+          <input type="search" id="attSearch" data-i18n-ph="searchStudentPh" placeholder="🔎 Search for a student...">
+          <select id="attClassFilter"><option value="" data-i18n="allClasses">All classes</option></select>
+          <button class="btn btn-primary" id="allPresentBtn" data-i18n="markAllPresent">✔ Mark everyone present</button>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>الطالب</th><th>القسم</th><th>الحالة</th><th>تسجيل الحضور</th></tr></thead>
+          <thead><tr><th data-i18n="thStudent">Student</th><th data-i18n="thClass">Class</th><th data-i18n="thStatus">Status</th><th data-i18n="thRecord">Record attendance</th></tr></thead>
           <tbody id="attBody"></tbody>
         </table></div>
-        <div class="empty" id="attEmpty" hidden><div class="big">✅</div><p>لا يوجد طلاب في هذا القسم.</p></div>
+        <div class="empty" id="attEmpty" hidden><div class="big">✅</div><p data-i18n="noStudentsClass">There are no students in this class.</p></div>
       </div>
     </section>
 
     <!-- Grades -->
     <section class="view" id="view-grades">
       <div class="panel" style="margin-bottom:16px">
-        <h3>📚 معدل كل مادة في المدرسة</h3>
+        <h3 data-i18n="subjectAvgTitle">📚 School average by subject</h3>
         <div id="subjectChart"></div>
       </div>
       <div class="panel">
         <div class="toolbar">
-          <input type="search" id="gradeSearch" placeholder="🔎 ابحث عن طالب...">
-          <select id="gradeClassFilter"><option value="">كل الأقسام</option></select>
+          <input type="search" id="gradeSearch" data-i18n-ph="searchStudentPh" placeholder="🔎 Search for a student...">
+          <select id="gradeClassFilter"><option value="" data-i18n="allClasses">All classes</option></select>
         </div>
         <div class="table-wrap"><table>
-          <thead><tr><th>الترتيب</th><th>الطالب</th><th>القسم</th><th>رياضيات</th><th>عربية</th><th>فرنسية</th><th>علوم</th><th>إنجليزية</th><th>المعدل</th><th>التقدير</th></tr></thead>
+          <thead><tr><th data-i18n="thRank">Rank</th><th data-i18n="thStudent">Student</th><th data-i18n="thClass">Class</th><th data-i18n="subjMath">Math</th><th data-i18n="subjArabic">Arabic</th><th data-i18n="subjFrench">French</th><th data-i18n="subjScience">Science</th><th data-i18n="subjEnglish">English</th><th data-i18n="thAverage">Average</th><th data-i18n="thAppreciation">Appreciation</th></tr></thead>
           <tbody id="gradesBody"></tbody>
         </table></div>
-        <div class="empty" id="gradesEmpty" hidden><div class="big">🏆</div><p>لا توجد نتائج مطابقة.</p></div>
+        <div class="empty" id="gradesEmpty" hidden><div class="big">🏆</div><p data-i18n="noResults">No matching results.</p></div>
       </div>
     </section>
   </main>
@@ -247,31 +248,31 @@
 <!-- Student modal -->
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true">
-    <h3 id="modalTitle">إضافة طالب جديد</h3>
-    <p class="hint">املأ بيانات الطالب وأعداده في المواد (من 20). كل شيء يُحفظ مباشرة.</p>
+    <h3 id="modalTitle">Add a new student</h3>
+    <p class="hint" data-i18n="modalHint">Fill in the student's details and subject grades (out of 20). Everything is saved instantly.</p>
     <form id="studentForm">
       <input type="hidden" id="fId">
       <div class="form-grid">
-        <div class="field full"><label for="fName">الاسم الكامل *</label><input id="fName" required placeholder="مثال: يوسف بن عمر"></div>
-        <div class="field"><label for="fClass">القسم *</label>
+        <div class="field full"><label for="fName" data-i18n="fullName">Full name *</label><input id="fName" required data-i18n-ph="nameExamplePh" placeholder="e.g. Youssef Ben Omar"></div>
+        <div class="field"><label for="fClass" data-i18n="classLabel">Class *</label>
           <select id="fClass" required>
-            <option>7 أساسي 1</option><option>7 أساسي 2</option><option>8 أساسي 1</option>
-            <option>8 أساسي 2</option><option>9 أساسي 1</option><option>9 أساسي 2</option>
+            <option value="7 أساسي 1">Grade 7 · Class 1</option><option value="7 أساسي 2">Grade 7 · Class 2</option><option value="8 أساسي 1">Grade 8 · Class 1</option>
+            <option value="8 أساسي 2">Grade 8 · Class 2</option><option value="9 أساسي 1">Grade 9 · Class 1</option><option value="9 أساسي 2">Grade 9 · Class 2</option>
           </select></div>
-        <div class="field"><label for="fGender">الجنس</label>
-          <select id="fGender"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
-        <div class="field"><label for="fGuardian">ولي الأمر</label><input id="fGuardian" placeholder="اسم الولي"></div>
-        <div class="field"><label for="fPhone">هاتف الولي</label><input id="fPhone" inputmode="tel" placeholder="98 000 000"></div>
-        <div class="grades-title">📝 الأعداد (من 20)</div>
-        <div class="field"><label for="gMath">رياضيات</label><input id="gMath" type="number" min="0" max="20" step="0.25" value="10"></div>
-        <div class="field"><label for="gArabic">عربية</label><input id="gArabic" type="number" min="0" max="20" step="0.25" value="10"></div>
-        <div class="field"><label for="gFrench">فرنسية</label><input id="gFrench" type="number" min="0" max="20" step="0.25" value="10"></div>
-        <div class="field"><label for="gScience">علوم</label><input id="gScience" type="number" min="0" max="20" step="0.25" value="10"></div>
-        <div class="field"><label for="gEnglish">إنجليزية</label><input id="gEnglish" type="number" min="0" max="20" step="0.25" value="10"></div>
+        <div class="field"><label for="fGender" data-i18n="gender">Gender</label>
+          <select id="fGender"><option value="m" data-i18n="male">Male</option><option value="f" data-i18n="female">Female</option></select></div>
+        <div class="field"><label for="fGuardian" data-i18n="guardianLabel">Guardian</label><input id="fGuardian" data-i18n-ph="guardianPh" placeholder="Guardian name"></div>
+        <div class="field"><label for="fPhone" data-i18n="guardianPhone">Guardian phone</label><input id="fPhone" inputmode="tel" placeholder="98 000 000"></div>
+        <div class="grades-title" data-i18n="gradesTitle">📝 Grades (out of 20)</div>
+        <div class="field"><label for="gMath" data-i18n="subjMath">Math</label><input id="gMath" type="number" min="0" max="20" step="0.25" value="10"></div>
+        <div class="field"><label for="gArabic" data-i18n="subjArabic">Arabic</label><input id="gArabic" type="number" min="0" max="20" step="0.25" value="10"></div>
+        <div class="field"><label for="gFrench" data-i18n="subjFrench">French</label><input id="gFrench" type="number" min="0" max="20" step="0.25" value="10"></div>
+        <div class="field"><label for="gScience" data-i18n="subjScience">Science</label><input id="gScience" type="number" min="0" max="20" step="0.25" value="10"></div>
+        <div class="field"><label for="gEnglish" data-i18n="subjEnglish">English</label><input id="gEnglish" type="number" min="0" max="20" step="0.25" value="10"></div>
       </div>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">💾 حفظ الطالب</button>
-        <button type="button" class="btn btn-ghost" id="cancelBtn">إلغاء</button>
+        <button type="submit" class="btn btn-primary" data-i18n="saveStudent">💾 Save student</button>
+        <button type="button" class="btn btn-ghost" id="cancelBtn" data-i18n="cancel">Cancel</button>
       </div>
     </form>
   </div>
@@ -282,12 +283,30 @@
 <script>
 "use strict";
 var SUBJECTS = [
-  {key:"math", label:"رياضيات"}, {key:"arabic", label:"عربية"}, {key:"french", label:"فرنسية"},
-  {key:"science", label:"علوم"}, {key:"english", label:"إنجليزية"}
+  {key:"math", label:"رياضيات", labelEn:"Math"}, {key:"arabic", label:"عربية", labelEn:"Arabic"},
+  {key:"french", label:"فرنسية", labelEn:"French"}, {key:"science", label:"علوم", labelEn:"Science"},
+  {key:"english", label:"إنجليزية", labelEn:"English"}
 ];
 var CLASSES = ["7 أساسي 1","7 أساسي 2","8 أساسي 1","8 أساسي 2","9 أساسي 1","9 أساسي 2"];
 var COLORS = ["#4f46e5","#db2777","#0284c7","#16a34a","#d97706","#7c3aed","#0d9488","#dc2626"];
 var STORE_KEY = "school-management-v1";
+var I18N = {
+ en:{title:"Al-Noor School — Student Management Dashboard",schoolName:"Al-Noor School",schoolSub:"Student management system",navDashboard:"📊 Dashboard",navStudents:"👩‍🎓 Students",navAttendance:"✅ Today's attendance",navGrades:"🏆 Results & honours",sideFoot:"💾 All data is saved automatically on this device.<br>You can export it as <b>CSV</b> at any time.",exportCsv:"⬇️ Export CSV",demoData:"↺ Demo data",addStudentBtn:"➕ Add student",totalStudents:"Total students",presentToday:"Present today",overallAvg:"Overall average",avgSub:"Out of 20 across all subjects",topStudent:"Top student in the school",classDist:"📚 Students by class",todayAttendance:"✅ Today's attendance",attendanceRate:"Attendance rate",gradeDist:"📊 Average distribution",top5:"🏆 Top 5 students",searchStudentsPh:"🔎 Search by student name, ID or guardian...",searchStudentPh:"🔎 Search for a student...",allClasses:"All classes",allLevels:"All levels",levelExcellent:"Excellent (16+)",levelGood:"Good (12–16)",levelWeak:"Needs support (<12)",sortName:"Sort: name",sortAvgDesc:"Sort: highest average",sortAvgAsc:"Sort: lowest average",sortClass:"Sort: class",thStudent:"Student",thClass:"Class",thGuardian:"Guardian",thAvg:"Average /20",thAverage:"Average",thAppreciation:"Appreciation",thAttendanceToday:"Attendance today",thActions:"Actions",thStatus:"Status",thRecord:"Record attendance",thRank:"Rank",noMatch:"No student matches your search. Try another word or add a new student.",noStudentsClass:"There are no students in this class.",noResults:"No matching results.",lblPresent:"Present",lblAbsent:"Absent",lblLate:"Late",lblPending:"Not recorded yet",markAllPresent:"✔ Mark everyone present",subjectAvgTitle:"📚 School average by subject",subjMath:"Math",subjArabic:"Arabic",subjFrench:"French",subjScience:"Science",subjEnglish:"English",modalAdd:"Add a new student",modalEdit:"Edit student details",modalHint:"Fill in the student's details and subject grades (out of 20). Everything is saved instantly.",fullName:"Full name *",nameExamplePh:"e.g. Youssef Ben Omar",classLabel:"Class *",gender:"Gender",male:"Male",female:"Female",guardianLabel:"Guardian",guardianPh:"Guardian name",guardianPhone:"Guardian phone",gradesTitle:"📝 Grades (out of 20)",saveStudent:"💾 Save student",cancel:"Cancel",pageDashboard:"Dashboard",pageStudents:"Student list",pageAttendance:"Today's attendance",pageGrades:"Results & honours",greeting:"welcome to school management",classesCount:"Spread across {n} classes",pctOfStudents:"{p}% of students",legendPresent:"Present",legendLate:"Late",legendAbsent:"Absent",legendPending:"Not recorded",bandExcellent:"Excellent 16+",bandGood:"Good 12–16",bandAverage:"Average 10–12",bandBelow:"Below 10",noStudentsYet:"No students yet.",regNo:"Student ID: {id}",edit:"✏️ Edit",del:"🗑️ Delete",badgePresent:"Present ✅",badgeAbsent:"Absent ❌",badgeLate:"Late ⏰",badgePending:"Not recorded",apExcellent:"Excellent 🌟",apVeryGood:"Very good",apGood:"Good",apAverage:"Average",apWeak:"Needs support",confirmDelete:"Permanently delete student “{name}”?",deletedToast:"🗑️ Deleted {name}",nameRequired:"⚠️ Enter the student's name first",studentMissing:"⚠️ Student not found",updatedToast:"✅ Updated {name}'s details",addedToast:"🎉 Added {name} with ID {id}",allPresentToast:"✔ Everyone marked present",confirmReset:"Replace all current data with the demo data?",resetToast:"↺ Back to the demo data",csvToast:"⬇️ Student CSV exported"},
+ ar:{title:"نظام إدارة المدرسة — لوحة تحكم الطلاب",schoolName:"مدرسة النور",schoolSub:"نظام إدارة الطلاب",navDashboard:"📊 لوحة المعلومات",navStudents:"👩‍🎓 الطلاب",navAttendance:"✅ الحضور اليوم",navGrades:"🏆 النتائج والتفوق",sideFoot:"💾 تُحفظ كل البيانات تلقائيًا في هذا الجهاز.<br>يمكنك تصديرها <b>CSV</b> في أي وقت.",exportCsv:"⬇️ تصدير CSV",demoData:"↺ بيانات تجريبية",addStudentBtn:"➕ إضافة طالب",totalStudents:"إجمالي الطلاب",presentToday:"حاضرون اليوم",overallAvg:"المعدل العام",avgSub:"من 20 في كل المواد",topStudent:"الأول على المدرسة",classDist:"📚 توزيع الطلاب حسب القسم",todayAttendance:"✅ حضور اليوم",attendanceRate:"نسبة الحضور",gradeDist:"📊 توزيع المعدلات",top5:"🏆 أفضل 5 طلاب",searchStudentsPh:"🔎 ابحث باسم الطالب أو رقم التسجيل أو ولي الأمر...",searchStudentPh:"🔎 ابحث عن طالب...",allClasses:"كل الأقسام",allLevels:"كل المستويات",levelExcellent:"ممتاز (16+)",levelGood:"جيد (12–16)",levelWeak:"يحتاج دعمًا (<12)",sortName:"ترتيب: الاسم",sortAvgDesc:"ترتيب: المعدل الأعلى",sortAvgAsc:"ترتيب: المعدل الأقل",sortClass:"ترتيب: القسم",thStudent:"الطالب",thClass:"القسم",thGuardian:"ولي الأمر",thAvg:"المعدل /20",thAverage:"المعدل",thAppreciation:"التقدير",thAttendanceToday:"حضور اليوم",thActions:"إجراءات",thStatus:"الحالة",thRecord:"تسجيل الحضور",thRank:"الترتيب",noMatch:"لا يوجد طالب يطابق البحث. جرّب كلمة أخرى أو أضف طالبًا جديدًا.",noStudentsClass:"لا يوجد طلاب في هذا القسم.",noResults:"لا توجد نتائج مطابقة.",lblPresent:"حاضر",lblAbsent:"غائب",lblLate:"متأخر",lblPending:"لم يُسجَّل بعد",markAllPresent:"✔ تعليم الكل حاضرًا",subjectAvgTitle:"📚 معدل كل مادة في المدرسة",subjMath:"رياضيات",subjArabic:"عربية",subjFrench:"فرنسية",subjScience:"علوم",subjEnglish:"إنجليزية",modalAdd:"إضافة طالب جديد",modalEdit:"تعديل بيانات الطالب",modalHint:"املأ بيانات الطالب وأعداده في المواد (من 20). كل شيء يُحفظ مباشرة.",fullName:"الاسم الكامل *",nameExamplePh:"مثال: يوسف بن عمر",classLabel:"القسم *",gender:"الجنس",male:"ذكر",female:"أنثى",guardianLabel:"ولي الأمر",guardianPh:"اسم الولي",guardianPhone:"هاتف الولي",gradesTitle:"📝 الأعداد (من 20)",saveStudent:"💾 حفظ الطالب",cancel:"إلغاء",pageDashboard:"لوحة المعلومات",pageStudents:"قائمة الطلاب",pageAttendance:"حضور اليوم",pageGrades:"النتائج والتفوق",greeting:"أهلًا بك في إدارة المدرسة",classesCount:"موزعون على {n} أقسام",pctOfStudents:"{p}% من الطلاب",legendPresent:"حاضر",legendLate:"متأخر",legendAbsent:"غائب",legendPending:"لم يُسجَّل",bandExcellent:"ممتاز 16+",bandGood:"جيد 12–16",bandAverage:"متوسط 10–12",bandBelow:"أقل من 10",noStudentsYet:"لا يوجد طلاب بعد.",regNo:"رقم التسجيل: {id}",edit:"✏️ تعديل",del:"🗑️ حذف",badgePresent:"حاضر ✅",badgeAbsent:"غائب ❌",badgeLate:"متأخر ⏰",badgePending:"لم يُسجَّل",apExcellent:"ممتاز 🌟",apVeryGood:"جيد جدًا",apGood:"جيد",apAverage:"متوسط",apWeak:"يحتاج دعمًا",confirmDelete:"حذف الطالب «{name}» نهائيًا؟",deletedToast:"🗑️ تم حذف {name}",nameRequired:"⚠️ اكتب اسم الطالب أولًا",studentMissing:"⚠️ الطالب غير موجود",updatedToast:"✅ تم تحديث بيانات {name}",addedToast:"🎉 تمت إضافة {name} برقم {id}",allPresentToast:"✔ تم تعليم الجميع حاضرًا",confirmReset:"استبدال كل البيانات الحالية بالبيانات التجريبية؟",resetToast:"↺ رجعنا للبيانات التجريبية",csvToast:"⬇️ تم تصدير ملف الطلاب CSV"}
+};
+var LANG = "en";
+try{ var savedLang = localStorage.getItem("school-management-lang"); if(savedLang==="ar"||savedLang==="en") LANG = savedLang; }catch(e){}
+function t(key, vars){ var str = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
+  if(vars) for(var k in vars) str = str.split("{"+k+"}").join(String(vars[k])); return str; }
+function subjLabel(sub){ return LANG==="en" ? sub.labelEn : sub.label; }
+function classLabelEn(c){ var m = /^(\d+)\D+(\d+)$/.exec(c); return m ? "Grade "+m[1]+" · Class "+m[2] : c; }
+function classLabel(c){ return LANG==="en" ? classLabelEn(c) : c; }
+function dispName(s){ return (LANG==="en" && s.nameEn) ? s.nameEn : s.name; }
+function dispGuardian(s){ return (LANG==="en" && s.guardianEn) ? s.guardianEn : s.guardian; }
+/* English display names for the built-in demo students (also migrates demo data saved by older versions). */
+var NAME_EN = {"يوسف بن عمر":"Youssef Ben Omar","مريم الحداد":"Mariam Haddad","آدم الشريف":"Adam Cherif","نور الهدى قاسم":"Nour El Houda Kacem","سليم بو عزيزي":"Salim Bouazizi","خديجة مرابط":"Khadija Mrabet","إلياس النجار":"Ilyas Najjar","ريم الطرابلسي":"Rim Trabelsi","حمزة الزواري":"Hamza Zouari","أسماء الفقيه":"Asma Fkih","عمر فاروق بن ساسي":"Omar Farouk Ben Sassi","ليلى المنصوري":"Leila Mansouri","كريم العيادي":"Karim Ayadi","سارة بن يوسف":"Sara Ben Youssef","بلال الحمروني":"Bilel Hamrouni","هبة الرحماني":"Hiba Rahmani"};
+var GUARDIAN_EN = {"الحاج عمر":"Haj Omar","السيدة سعاد":"Mrs Souad","محمد الشريف":"Mohamed Cherif","الحاج قاسم":"Haj Kacem","عبد الرزاق":"Abderrazak","السيدة فاطمة":"Mrs Fatma","حسن النجار":"Hassan Najjar","السيدة منى":"Mrs Mouna","الطاهر الزواري":"Tahar Zouari","السيد كمال":"Mr Kamel","ساسي بن عمر":"Sassi Ben Omar","السيدة هدى":"Mrs Houda","رضا العيادي":"Ridha Ayadi","السيدة آمال":"Mrs Amal","منصف الحمروني":"Moncef Hamrouni","السيد نبيل":"Mr Nabil"};
+var currentView = "dashboard", modalMode = null;
 
 function seed(){
   var rows = [
@@ -309,7 +328,8 @@ function seed(){
     ["هبة الرحماني","9 أساسي 2","f","السيد نبيل","92 666 555",15,15.5,16,14.5,15,"pending"]
   ];
   return rows.map(function(r,i){
-    return { id:"S"+(1001+i), name:r[0], cls:r[1], gender:r[2], guardian:r[3], phone:r[4],
+    return { id:"S"+(1001+i), name:r[0], nameEn:NAME_EN[r[0]]||"", cls:r[1], gender:r[2],
+      guardian:r[3], guardianEn:GUARDIAN_EN[r[3]]||"", phone:r[4],
       grades:{math:r[5],arabic:r[6],french:r[7],science:r[8],english:r[9]}, attendance:r[10] };
   });
 }
@@ -332,8 +352,12 @@ function load(){
               var v = Number(s.grades && s.grades[sub.key]);
               grades[sub.key] = isFinite(v) ? Math.min(20, Math.max(0, v)) : 0;
             });
-            return { id:id, name:s.name, cls:CLASSES.indexOf(s.cls) >= 0 ? s.cls : CLASSES[0],
-              gender:s.gender === "f" ? "f" : "m", guardian:String(s.guardian || ""), phone:String(s.phone || ""),
+            return { id:id, name:s.name,
+              nameEn:typeof s.nameEn === "string" && s.nameEn ? s.nameEn : (NAME_EN[s.name] || ""),
+              cls:CLASSES.indexOf(s.cls) >= 0 ? s.cls : CLASSES[0],
+              gender:s.gender === "f" ? "f" : "m", guardian:String(s.guardian || ""),
+              guardianEn:typeof s.guardianEn === "string" && s.guardianEn ? s.guardianEn : (GUARDIAN_EN[s.guardian] || ""),
+              phone:String(s.phone || ""),
               grades:grades, attendance:["present","absent","late","pending"].indexOf(s.attendance) >= 0 ? s.attendance : "pending" };
           });
       }
@@ -347,23 +371,23 @@ function avg(s){
   var sum = 0; SUBJECTS.forEach(function(sub){ sum += Number(s.grades[sub.key]) || 0; });
   return sum / SUBJECTS.length;
 }
-function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
+function fmt(n){ var v = (Math.round(n*100)/100).toString(); return LANG==="en" ? v : v.replace(".",","); }
 function appreciation(a){
-  if(a >= 16) return {label:"ممتاز 🌟", cls:"b-ok"};
-  if(a >= 14) return {label:"جيد جدًا", cls:"b-ok"};
-  if(a >= 12) return {label:"جيد", cls:"b-warn"};
-  if(a >= 10) return {label:"متوسط", cls:"b-warn"};
-  return {label:"يحتاج دعمًا", cls:"b-bad"};
+  if(a >= 16) return {label:t("apExcellent"), cls:"b-ok", key:"apExcellent"};
+  if(a >= 14) return {label:t("apVeryGood"), cls:"b-ok", key:"apVeryGood"};
+  if(a >= 12) return {label:t("apGood"), cls:"b-warn", key:"apGood"};
+  if(a >= 10) return {label:t("apAverage"), cls:"b-warn", key:"apAverage"};
+  return {label:t("apWeak"), cls:"b-bad", key:"apWeak"};
 }
 function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function initials(name){ return name.trim().split(/\s+/).slice(0,2).map(function(w){return w[0];}).join(" "); }
 function colorFor(name){ var h=0; for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0; return COLORS[h%COLORS.length]; }
 function attBadge(a){
-  if(a==="present") return '<span class="badge b-ok">حاضر ✅</span>';
-  if(a==="absent") return '<span class="badge b-bad">غائب ❌</span>';
-  if(a==="late") return '<span class="badge b-warn">متأخر ⏰</span>';
-  return '<span class="badge b-class">لم يُسجَّل</span>';
+  if(a==="present") return '<span class="badge b-ok">'+esc(t("badgePresent"))+'</span>';
+  if(a==="absent") return '<span class="badge b-bad">'+esc(t("badgeAbsent"))+'</span>';
+  if(a==="late") return '<span class="badge b-warn">'+esc(t("badgeLate"))+'</span>';
+  return '<span class="badge b-class">'+esc(t("badgePending"))+'</span>';
 }
 function $(id){ return document.getElementById(id); }
 var toastTimer = null;
@@ -384,18 +408,18 @@ function renderDashboard(){
   var overall = total ? students.reduce(function(a,s){return a+avg(s);},0)/total : 0;
   var ranked = students.slice().sort(function(a,b){return avg(b)-avg(a);});
   $("stTotal").textContent = total;
-  $("stClasses").textContent = "موزعون على " + CLASSES.length + " أقسام";
+  $("stClasses").textContent = t("classesCount", {n:CLASSES.length});
   $("stPresent").textContent = present;
-  $("stPresentPct").textContent = total ? Math.round(present/total*100) + "% من الطلاب" : "";
+  $("stPresentPct").textContent = total ? t("pctOfStudents", {p:Math.round(present/total*100)}) : "";
   $("stAvg").textContent = fmt(overall);
-  $("stTop").textContent = ranked.length ? ranked[0].name.split(" ")[0] : "—";
-  $("stTopAvg").textContent = ranked.length ? ranked[0].name + " — " + fmt(avg(ranked[0])) + "/20" : "";
+  $("stTop").textContent = ranked.length ? dispName(ranked[0]).split(" ")[0] : "—";
+  $("stTopAvg").textContent = ranked.length ? dispName(ranked[0]) + " — " + fmt(avg(ranked[0])) + "/20" : "";
 
   var maxClass = Math.max.apply(null, CLASSES.map(function(c){
     return students.filter(function(s){return s.cls===c;}).length; }).concat([1]));
   $("classChart").innerHTML = CLASSES.map(function(c){
     var n = students.filter(function(s){return s.cls===c;}).length;
-    return '<div class="bar-row"><span>'+esc(c)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(n/maxClass*100)+'%"></div></div><b>'+n+'</b></div>';
+    return '<div class="bar-row"><span>'+esc(classLabel(c))+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(n/maxClass*100)+'%"></div></div><b>'+n+'</b></div>';
   }).join("");
 
   var pct = total ? Math.round(present/total*100) : 0;
@@ -403,30 +427,30 @@ function renderDashboard(){
   $("attDonut").style.background = "conic-gradient(#16a34a 0deg "+pEnd+"deg,#f59e0b "+pEnd+"deg "+lEnd+"deg,#dc2626 "+lEnd+"deg "+aEnd+"deg,#e5e9f4 "+aEnd+"deg 360deg)";
   $("attPct").textContent = pct + "%";
   $("attLegend").innerHTML =
-    '<div><span class="dot" style="background:#16a34a"></span>حاضر: <b>'+present+'</b></div>'+
-    '<div><span class="dot" style="background:#f59e0b"></span>متأخر: <b>'+late+'</b></div>'+
-    '<div><span class="dot" style="background:#dc2626"></span>غائب: <b>'+absent+'</b></div>'+
-    '<div><span class="dot" style="background:#cbd5e1"></span>لم يُسجَّل: <b>'+pending+'</b></div>';
+    '<div><span class="dot" style="background:#16a34a"></span>'+esc(t("legendPresent"))+': <b>'+present+'</b></div>'+
+    '<div><span class="dot" style="background:#f59e0b"></span>'+esc(t("legendLate"))+': <b>'+late+'</b></div>'+
+    '<div><span class="dot" style="background:#dc2626"></span>'+esc(t("legendAbsent"))+': <b>'+absent+'</b></div>'+
+    '<div><span class="dot" style="background:#cbd5e1"></span>'+esc(t("legendPending"))+': <b>'+pending+'</b></div>';
 
   var bands = [
-    {label:"ممتاز 16+", cls:"green", test:function(a){return a>=16;}},
-    {label:"جيد 12–16", cls:"", test:function(a){return a>=12 && a<16;}},
-    {label:"متوسط 10–12", cls:"gold", test:function(a){return a>=10 && a<12;}},
-    {label:"أقل من 10", cls:"red", test:function(a){return a<10;}}
+    {label:t("bandExcellent"), cls:"green", test:function(a){return a>=16;}},
+    {label:t("bandGood"), cls:"", test:function(a){return a>=12 && a<16;}},
+    {label:t("bandAverage"), cls:"gold", test:function(a){return a>=10 && a<12;}},
+    {label:t("bandBelow"), cls:"red", test:function(a){return a<10;}}
   ];
   var maxBand = Math.max.apply(null, bands.map(function(b){
     return students.filter(function(s){return b.test(avg(s));}).length; }).concat([1]));
   $("gradeChart").innerHTML = bands.map(function(b){
     var n = students.filter(function(s){return b.test(avg(s));}).length;
-    return '<div class="bar-row"><span>'+b.label+'</span><div class="bar-track"><div class="bar-fill '+b.cls+'" style="width:'+(n/maxBand*100)+'%"></div></div><b>'+n+'</b></div>';
+    return '<div class="bar-row"><span>'+esc(b.label)+'</span><div class="bar-track"><div class="bar-fill '+b.cls+'" style="width:'+(n/maxBand*100)+'%"></div></div><b>'+n+'</b></div>';
   }).join("");
 
   $("topList").innerHTML = ranked.slice(0,5).map(function(s,i){
     return '<li><span class="rank r'+(i+1)+'">'+(i+1)+'</span>'+
-      '<span class="avatar" style="background:'+colorFor(s.name)+'">'+esc(initials(s.name))+'</span>'+
-      '<span style="flex:1"><b>'+esc(s.name)+'</b><br><small style="color:var(--muted)">'+esc(s.cls)+'</small></span>'+
+      '<span class="avatar" style="background:'+colorFor(s.name)+'">'+esc(initials(dispName(s)))+'</span>'+
+      '<span style="flex:1"><b>'+esc(dispName(s))+'</b><br><small style="color:var(--muted)">'+esc(classLabel(s.cls))+'</small></span>'+
       '<b>'+fmt(avg(s))+'/20</b></li>';
-  }).join("") || '<li>لا يوجد طلاب بعد.</li>';
+  }).join("") || '<li>'+esc(t("noStudentsYet"))+'</li>';
 }
 
 function filteredStudents(){
@@ -438,25 +462,25 @@ function filteredStudents(){
     if(lvl==="excellent" && a < 16) return false;
     if(lvl==="good" && (a < 12 || a >= 16)) return false;
     if(lvl==="weak" && a >= 12) return false;
-    if(q && (s.name+" "+s.id+" "+s.guardian+" "+s.phone).toLowerCase().indexOf(q) === -1) return false;
+    if(q && (s.name+" "+(s.nameEn||"")+" "+s.id+" "+s.guardian+" "+(s.guardianEn||"")+" "+s.phone).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
   if(sort==="avg-desc") list.sort(function(a,b){return avg(b)-avg(a);});
   else if(sort==="avg-asc") list.sort(function(a,b){return avg(a)-avg(b);});
-  else if(sort==="class") list.sort(function(a,b){return a.cls.localeCompare(b.cls,"ar") || a.name.localeCompare(b.name,"ar");});
-  else list.sort(function(a,b){return a.name.localeCompare(b.name,"ar");});
+  else if(sort==="class") list.sort(function(a,b){return classLabel(a.cls).localeCompare(classLabel(b.cls),LANG) || dispName(a).localeCompare(dispName(b),LANG);});
+  else list.sort(function(a,b){return dispName(a).localeCompare(dispName(b),LANG);});
   return list;
 }
 
 function attButtons(s){
   return '<div class="att-btns">'+
-    '<button class="att-btn '+(s.attendance==="present"?"on-present":"")+'" data-att="present" data-id="'+esc(s.id)+'">حاضر</button>'+
-    '<button class="att-btn '+(s.attendance==="late"?"on-late":"")+'" data-att="late" data-id="'+esc(s.id)+'">متأخر</button>'+
-    '<button class="att-btn '+(s.attendance==="absent"?"on-absent":"")+'" data-att="absent" data-id="'+esc(s.id)+'">غائب</button></div>';
+    '<button class="att-btn '+(s.attendance==="present"?"on-present":"")+'" data-att="present" data-id="'+esc(s.id)+'">'+esc(t("lblPresent"))+'</button>'+
+    '<button class="att-btn '+(s.attendance==="late"?"on-late":"")+'" data-att="late" data-id="'+esc(s.id)+'">'+esc(t("lblLate"))+'</button>'+
+    '<button class="att-btn '+(s.attendance==="absent"?"on-absent":"")+'" data-att="absent" data-id="'+esc(s.id)+'">'+esc(t("lblAbsent"))+'</button></div>';
 }
 function studentCell(s){
-  return '<div class="student"><span class="avatar" style="background:'+colorFor(s.name)+'">'+esc(initials(s.name))+'</span>'+
-    '<span><b>'+esc(s.name)+'</b><small>رقم التسجيل: '+esc(s.id)+'</small></span></div>';
+  return '<div class="student"><span class="avatar" style="background:'+colorFor(s.name)+'">'+esc(initials(dispName(s)))+'</span>'+
+    '<span><b>'+esc(dispName(s))+'</b><small>'+esc(t("regNo",{id:s.id}))+'</small></span></div>';
 }
 
 function renderStudents(){
@@ -465,13 +489,13 @@ function renderStudents(){
     var a = avg(s), ap = appreciation(a);
     var barColor = a>=14 ? "#16a34a" : (a>=10 ? "#f59e0b" : "#dc2626");
     return '<tr><td>'+studentCell(s)+'</td>'+
-      '<td><span class="badge b-class">'+esc(s.cls)+'</span></td>'+
-      '<td>'+esc(s.guardian||"—")+'<br><small style="color:var(--muted)">'+esc(s.phone||"")+'</small></td>'+
+      '<td><span class="badge b-class">'+esc(classLabel(s.cls))+'</span></td>'+
+      '<td>'+esc(dispGuardian(s)||"—")+'<br><small style="color:var(--muted)">'+esc(s.phone||"")+'</small></td>'+
       '<td><span class="grade-pill">'+fmt(a)+'</span><div class="grade-bar"><i style="width:'+(a/20*100)+'%;background:'+barColor+'"></i></div></td>'+
       '<td><span class="badge '+ap.cls+'">'+ap.label+'</span></td>'+
       '<td>'+attBadge(s.attendance)+'</td>'+
-      '<td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-edit="'+esc(s.id)+'">✏️ تعديل</button> '+
-      '<button class="btn btn-danger btn-sm" data-del="'+esc(s.id)+'">🗑️ حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-edit="'+esc(s.id)+'">'+esc(t("edit"))+'</button> '+
+      '<button class="btn btn-danger btn-sm" data-del="'+esc(s.id)+'">'+esc(t("del"))+'</button></td></tr>';
   }).join("");
   $("studentsEmpty").hidden = list.length > 0;
 }
@@ -483,10 +507,10 @@ function renderAttendance(){
   $("atLate").textContent = counts.late; $("atPending").textContent = counts.pending;
   var q = $("attSearch").value.trim().toLowerCase(), cls = $("attClassFilter").value;
   var list = students.filter(function(s){
-    return (!cls || s.cls===cls) && (!q || s.name.toLowerCase().indexOf(q) !== -1);
-  }).sort(function(a,b){return a.cls.localeCompare(b.cls,"ar") || a.name.localeCompare(b.name,"ar");});
+    return (!cls || s.cls===cls) && (!q || (s.name+" "+(s.nameEn||"")).toLowerCase().indexOf(q) !== -1);
+  }).sort(function(a,b){return classLabel(a.cls).localeCompare(classLabel(b.cls),LANG) || dispName(a).localeCompare(dispName(b),LANG);});
   $("attBody").innerHTML = list.map(function(s){
-    return '<tr><td>'+studentCell(s)+'</td><td><span class="badge b-class">'+esc(s.cls)+'</span></td>'+
+    return '<tr><td>'+studentCell(s)+'</td><td><span class="badge b-class">'+esc(classLabel(s.cls))+'</span></td>'+
       '<td>'+attBadge(s.attendance)+'</td><td>'+attButtons(s)+'</td></tr>';
   }).join("");
   $("attEmpty").hidden = list.length > 0;
@@ -495,19 +519,19 @@ function renderAttendance(){
 function renderGrades(){
   $("subjectChart").innerHTML = SUBJECTS.map(function(sub){
     var m = students.length ? students.reduce(function(a,s){return a+(Number(s.grades[sub.key])||0);},0)/students.length : 0;
-    return '<div class="bar-row"><span>'+sub.label+'</span><div class="bar-track"><div class="bar-fill gold" style="width:'+(m/20*100)+'%"></div></div><b>'+fmt(m)+'</b></div>';
+    return '<div class="bar-row"><span>'+esc(subjLabel(sub))+'</span><div class="bar-track"><div class="bar-fill gold" style="width:'+(m/20*100)+'%"></div></div><b>'+fmt(m)+'</b></div>';
   }).join("");
   var q = $("gradeSearch").value.trim().toLowerCase(), cls = $("gradeClassFilter").value;
   var ranked = students.slice().sort(function(a,b){return avg(b)-avg(a);});
   var rankOf = {}; ranked.forEach(function(s,i){ rankOf[s.id] = i+1; });
   var list = ranked.filter(function(s){
-    return (!cls || s.cls===cls) && (!q || s.name.toLowerCase().indexOf(q) !== -1);
+    return (!cls || s.cls===cls) && (!q || (s.name+" "+(s.nameEn||"")).toLowerCase().indexOf(q) !== -1);
   });
   $("gradesBody").innerHTML = list.map(function(s){
     var a = avg(s), ap = appreciation(a), r = rankOf[s.id];
     var medal = r===1 ? "🥇" : r===2 ? "🥈" : r===3 ? "🥉" : r;
     return '<tr><td><b>'+medal+'</b></td><td>'+studentCell(s)+'</td>'+
-      '<td><span class="badge b-class">'+esc(s.cls)+'</span></td>'+
+      '<td><span class="badge b-class">'+esc(classLabel(s.cls))+'</span></td>'+
       SUBJECTS.map(function(sub){ return '<td>'+fmt(Number(s.grades[sub.key])||0)+'</td>'; }).join("")+
       '<td><span class="grade-pill">'+fmt(a)+'</span></td>'+
       '<td><span class="badge '+ap.cls+'">'+ap.label+'</span></td></tr>';
@@ -530,9 +554,9 @@ document.addEventListener("click", function(e){
   var del = e.target.closest("[data-del]");
   if(del){
     var s = students.find(function(x){return x.id===del.getAttribute("data-del");});
-    if(s && confirm("حذف الطالب «"+s.name+"» نهائيًا؟")) {
+    if(s && confirm(t("confirmDelete",{name:dispName(s)}))) {
       students = students.filter(function(x){return x.id!==s.id;});
-      save(); renderAll(); toast("🗑️ تم حذف "+s.name);
+      save(); renderAll(); toast(t("deletedToast",{name:dispName(s)}));
     }
   }
 });
@@ -542,19 +566,21 @@ function openModal(id){
   if(id){
     var s = students.find(function(x){return x.id===id;});
     if(!s) return;
-    $("modalTitle").textContent = "تعديل بيانات الطالب";
-    $("fId").value = s.id; $("fName").value = s.name; $("fClass").value = s.cls;
-    $("fGender").value = s.gender || "m"; $("fGuardian").value = s.guardian || ""; $("fPhone").value = s.phone || "";
+    modalMode = "edit";
+    $("modalTitle").textContent = t("modalEdit");
+    $("fId").value = s.id; $("fName").value = dispName(s); $("fClass").value = s.cls;
+    $("fGender").value = s.gender || "m"; $("fGuardian").value = dispGuardian(s) || ""; $("fPhone").value = s.phone || "";
     $("gMath").value = s.grades.math; $("gArabic").value = s.grades.arabic; $("gFrench").value = s.grades.french;
     $("gScience").value = s.grades.science; $("gEnglish").value = s.grades.english;
   } else {
-    $("modalTitle").textContent = "إضافة طالب جديد";
+    modalMode = "add";
+    $("modalTitle").textContent = t("modalAdd");
     $("fId").value = "";
   }
   $("overlay").classList.add("open");
   setTimeout(function(){ $("fName").focus(); }, 50);
 }
-function closeModal(){ $("overlay").classList.remove("open"); }
+function closeModal(){ modalMode = null; $("overlay").classList.remove("open"); }
 $("addBtn").addEventListener("click", function(){ openModal(null); });
 $("cancelBtn").addEventListener("click", closeModal);
 $("overlay").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
@@ -568,7 +594,7 @@ function gradeVal(id){
 $("studentForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = $("fName").value.trim();
-  if(!name){ toast("⚠️ اكتب اسم الطالب أولًا"); return; }
+  if(!name){ toast(t("nameRequired")); return; }
   var data = {
     name:name, cls:$("fClass").value, gender:$("fGender").value,
     guardian:$("fGuardian").value.trim(), phone:$("fPhone").value.trim(),
@@ -578,16 +604,18 @@ $("studentForm").addEventListener("submit", function(e){
   var id = $("fId").value;
   if(id){
     var s = students.find(function(x){return x.id===id;});
-    if(!s){ toast("⚠️ الطالب غير موجود"); return; }
+    if(!s){ toast(t("studentMissing")); return; }
+    if(name === dispName(s)){ data.name = s.name; data.nameEn = s.nameEn || ""; } else { data.nameEn = ""; }
+    if(data.guardian === dispGuardian(s)){ data.guardian = s.guardian; data.guardianEn = s.guardianEn || ""; } else { data.guardianEn = ""; }
     Object.assign(s, data);
-    toast("✅ تم تحديث بيانات "+name);
+    toast(t("updatedToast",{name:dispName(s)}));
   } else {
     var maxNum = students.reduce(function(m,x){
       var n = parseInt(String(x.id).replace(/\D/g,""),10); return isNaN(n) ? m : Math.max(m,n);
     }, 1000);
-    data.id = "S" + (maxNum + 1); data.attendance = "pending";
+    data.id = "S" + (maxNum + 1); data.attendance = "pending"; data.nameEn = ""; data.guardianEn = "";
     students.push(data);
-    toast("🎉 تمت إضافة "+name+" برقم "+data.id);
+    toast(t("addedToast",{name:name, id:data.id}));
   }
   save(); closeModal(); renderAll();
 });
@@ -595,27 +623,31 @@ $("studentForm").addEventListener("submit", function(e){
 $("allPresentBtn").addEventListener("click", function(){
   var cls = $("attClassFilter").value;
   students.forEach(function(s){ if(!cls || s.cls===cls) s.attendance = "present"; });
-  save(); renderAll(); toast("✔ تم تعليم الجميع حاضرًا");
+  save(); renderAll(); toast(t("allPresentToast"));
 });
 $("resetBtn").addEventListener("click", function(){
-  if(confirm("استبدال كل البيانات الحالية بالبيانات التجريبية؟")) {
-    students = seed(); save(); renderAll(); toast("↺ رجعنا للبيانات التجريبية");
+  if(confirm(t("confirmReset"))) {
+    students = seed(); save(); renderAll(); toast(t("resetToast"));
   }
 });
 
 /* ---------- CSV export ---------- */
 $("exportBtn").addEventListener("click", function(){
-  var attAr = {present:"حاضر", absent:"غائب", late:"متأخر", pending:"لم يُسجَّل"};
-  var head = ["رقم التسجيل","الاسم","القسم","الجنس","ولي الأمر","الهاتف"]
-    .concat(SUBJECTS.map(function(s){return s.label;}))
-    .concat(["المعدل","التقدير","حضور اليوم"]);
+  var attBi = {present:"Present / حاضر", absent:"Absent / غائب", late:"Late / متأخر", pending:"Not recorded / لم يُسجَّل"};
+  var head = ["Student ID / رقم التسجيل","Name / الاسم","Class / القسم","Gender / الجنس","Guardian / ولي الأمر","Phone / الهاتف"]
+    .concat(SUBJECTS.map(function(s){return s.labelEn + " / " + s.label;}))
+    .concat(["Average / المعدل","Appreciation / التقدير","Attendance today / حضور اليوم"]);
   function cell(v){ var s = String(v == null ? "" : v); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; }
   var lines = [head.map(cell).join(",")];
   students.slice().sort(function(a,b){return avg(b)-avg(a);}).forEach(function(s){
     var a = avg(s);
-    lines.push([s.id, s.name, s.cls, s.gender==="f" ? "أنثى" : "ذكر", s.guardian, s.phone]
+    var ap = appreciation(a);
+    var apBi = (I18N.en[ap.key] + " / " + I18N.ar[ap.key]).replace(/[🌟]/g,"").trim();
+    var csvName = s.nameEn && s.nameEn !== s.name ? s.nameEn + " (" + s.name + ")" : s.name;
+    var csvGuardian = s.guardianEn && s.guardianEn !== s.guardian ? s.guardianEn + " (" + s.guardian + ")" : s.guardian;
+    lines.push([s.id, csvName, classLabelEn(s.cls) + " (" + s.cls + ")", s.gender==="f" ? "Female / أنثى" : "Male / ذكر", csvGuardian, s.phone]
       .concat(SUBJECTS.map(function(sub){ return s.grades[sub.key]; }))
-      .concat([fmt(a).replace(",","."), appreciation(a).label.replace(/[🌟]/g,"").trim(), attAr[s.attendance] || ""])
+      .concat([fmt(a).replace(",","."), apBi, attBi[s.attendance] || ""])
       .map(cell).join(","));
   });
   var blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
@@ -624,28 +656,60 @@ $("exportBtn").addEventListener("click", function(){
   a.download = "students-" + new Date().toISOString().slice(0,10) + ".csv";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 500);
-  toast("⬇️ تم تصدير ملف الطلاب CSV");
+  toast(t("csvToast"));
 });
 
 /* ---------- Navigation & filters ---------- */
-var TITLES = {dashboard:"لوحة المعلومات", students:"قائمة الطلاب", attendance:"حضور اليوم", grades:"النتائج والتفوق"};
+var TITLES = {dashboard:"pageDashboard", students:"pageStudents", attendance:"pageAttendance", grades:"pageGrades"};
 document.querySelectorAll(".nav-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.remove("active"); });
     btn.classList.add("active");
     var view = btn.getAttribute("data-view");
+    currentView = view;
     document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
     $("view-" + view).classList.add("active");
-    $("pageTitle").textContent = TITLES[view];
+    $("pageTitle").textContent = t(TITLES[view]);
     window.scrollTo({top:0, behavior:"smooth"});
   });
 });
-["classFilter","attClassFilter","gradeClassFilter"].forEach(function(id){
-  var sel = $(id);
-  CLASSES.forEach(function(c){
-    var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+function buildClassOptions(){
+  ["classFilter","attClassFilter","gradeClassFilter"].forEach(function(id){
+    var sel = $(id), keep = sel.value;
+    while(sel.options.length > 1) sel.remove(1);
+    CLASSES.forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = classLabel(c); sel.appendChild(o);
+    });
+    sel.value = keep;
   });
-});
+  var fc = $("fClass"), keepF = fc.value;
+  fc.innerHTML = "";
+  CLASSES.forEach(function(c){
+    var o = document.createElement("option"); o.value = c; o.textContent = classLabel(c); fc.appendChild(o);
+  });
+  if(CLASSES.indexOf(keepF) >= 0) fc.value = keepF;
+}
+function renderToday(){
+  $("todayLine").textContent = "📅 " + new Date().toLocaleDateString(LANG==="ar" ? "ar-TN" : "en-GB",
+    {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " — " + t("greeting");
+}
+function applyLang(lang){
+  LANG = (lang === "ar") ? "ar" : "en";
+  try{ localStorage.setItem("school-management-lang", LANG); }catch(e){}
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==="ar" ? "rtl" : "ltr";
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  $("langBtn").textContent = LANG==="en" ? "🌐 عربي" : "🌐 English";
+  $("pageTitle").textContent = t(TITLES[currentView]);
+  if(modalMode) $("modalTitle").textContent = t(modalMode==="edit" ? "modalEdit" : "modalAdd");
+  buildClassOptions();
+  renderToday();
+  renderAll();
+}
+$("langBtn").addEventListener("click", function(){ applyLang(LANG==="en" ? "ar" : "en"); });
 ["searchInput","classFilter","levelFilter","sortSelect"].forEach(function(id){
   $(id).addEventListener("input", renderStudents);
   $(id).addEventListener("change", renderStudents);
@@ -659,9 +723,8 @@ document.querySelectorAll(".nav-btn").forEach(function(btn){
   $(id).addEventListener("change", renderGrades);
 });
 
-$("todayLine").textContent = "📅 " + new Date().toLocaleDateString("ar-TN", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " — أهلًا بك في إدارة المدرسة";
 save();
-renderAll();
+applyLang(LANG);
 </script>
 </body>
 </html>

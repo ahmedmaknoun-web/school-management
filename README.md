@@ -1,55 +1,55 @@
-# نظام إدارة المدرسة — لوحة تحكم الطلاب 🎓
+# School Management System — Student Dashboard 🎓
 
-برنامج عربي كامل (RTL) لإدارة طلاب مدرسة أو معهد: الطلاب، الأعداد، الحضور، والإحصائيات — في ملف واحد `index.html` يعمل على الهاتف والحاسوب دون تثبيت ودون إنترنت.
+A complete Arabic (RTL) program for managing a school's or institute's students: students, grades, attendance, and statistics — in a single `index.html` file that works on phone and desktop with no installation and no internet.
 
-## السعر المقترح للبيع
+## Suggested selling price
 
-**120$** — الحزمة الكاملة (البرنامج + تخصيص اسم المدرسة والأقسام والمواد + شرح الاستعمال).
+**$120** — the complete package (the program + customization of the school name, classes, and subjects + a usage walkthrough).
 
-### إضافات مدفوعة (Upsells)
+### Paid add-ons (upsells)
 
-| الإضافة | السعر |
+| Add-on | Price |
 |---|---|
-| شعار المدرسة وألوانها الخاصة | +15$ |
-| أقسام ومواد إضافية (حتى 12 قسمًا / 10 مواد) | +20$ |
-| طباعة بطاقات أعداد / كشوفات PDF | +30$ |
-| حسابات متعددة (مدير + أساتذة) مع كلمات سر | +50$ |
-| نسخة بقاعدة بيانات سحابية ومزامنة بين الأجهزة | +80$ |
+| School logo and custom colors | +$15 |
+| Extra classes and subjects (up to 12 classes / 10 subjects) | +$20 |
+| Printing grade cards / PDF report sheets | +$30 |
+| Multiple accounts (admin + teachers) with passwords | +$50 |
+| Cloud database version with sync between devices | +$80 |
 
-## المميزات
+## Features
 
-- **لوحة معلومات**: إجمالي الطلاب، الحاضرون اليوم، المعدل العام، الأول على المدرسة.
-- **رسوم بيانية CSS**: توزيع الطلاب حسب القسم، توزيع المعدلات، معدل كل مادة، ودائرة نسبة الحضور.
-- **إدارة الطلاب (CRUD)**: إضافة، تعديل، حذف — مع رقم تسجيل تلقائي، ولي الأمر وهاتفه.
-- **الأعداد**: 5 مواد (رياضيات، عربية، فرنسية، علوم، إنجليزية) من 20، معدل وتقدير تلقائيان (ممتاز/جيد/يحتاج دعمًا) وترتيب وميداليات للأوائل.
-- **الحضور اليومي**: حاضر / متأخر / غائب بضغطة واحدة، تعليم الكل حاضرًا، وعدادات فورية.
-- **بحث وفلترة وفرز**: بالاسم أو الرقم أو الولي، حسب القسم والمستوى، وفرز بالمعدل أو الاسم أو القسم.
-- **حفظ تلقائي** في `localStorage` — البيانات تبقى بعد إغلاق المتصفح.
-- **تصدير CSV** يفتح في Excel بالعربية مباشرة (طلاب + أعداد + معدل + حضور).
-- **تصميم متجاوب** للهاتف والتابلت والحاسوب، بلا أي مكتبات أو روابط خارجية.
+- **Dashboard**: total students, present today, overall average, top student in the school.
+- **CSS charts**: student distribution by class, average distribution, average per subject, and an attendance-rate donut.
+- **Student management (CRUD)**: add, edit, delete — with an automatic registration number, guardian, and guardian's phone.
+- **Grades**: 5 subjects (mathematics, Arabic, French, science, English) out of 20, with automatic average and appreciation (excellent/good/needs support), ranking, and medals for the top students.
+- **Daily attendance**: present / late / absent in one tap, mark all present, and instant counters.
+- **Search, filtering, and sorting**: by name, number, or guardian; by class and level; sorted by average, name, or class.
+- **Automatic saving** in `localStorage` — data remains after closing the browser.
+- **CSV export** that opens directly in Excel with Arabic text intact (students + grades + average + attendance).
+- **Responsive design** for phone, tablet, and desktop, with no libraries or external links.
 
-## طريقة التشغيل
+## How to run
 
-افتح `index.html` في أي متصفح حديث (Chrome / Edge / Firefox). تبدأ النسخة التجريبية بـ16 طالبًا وهميًا؛ زر **↺ بيانات تجريبية** يعيدها، ويمكن حذفهم وإدخال طلاب حقيقيين.
+Open `index.html` in any modern browser (Chrome / Edge / Firefox). The demo starts with 16 fictional students; the **↺ Demo data** button restores them, and they can be deleted to enter real students.
 
-## التخصيص للعميل
+## Customizing for the client
 
-1. **اسم المدرسة**: غيّر «مدرسة النور» في الشريط الجانبي وعنوان الصفحة.
-2. **الأقسام**: عدّل قائمة `CLASSES` في أعلى السكربت وقائمة القسم في نموذج الإضافة.
-3. **المواد**: عدّل `SUBJECTS` وحقول الأعداد في النموذج (نفس المفاتيح).
-4. **الألوان**: متغيرات `:root` في أعلى `<style>` (`--brand`, `--accent`...).
-5. **البيانات الافتتاحية**: استبدل دالة `seed()` بطلاب العميل أو اتركها فارغة.
+1. **School name**: change the demo school name in the sidebar and page title.
+2. **Classes**: edit the `CLASSES` list at the top of the script and the class list in the add form.
+3. **Subjects**: edit `SUBJECTS` and the grade fields in the form (same keys).
+4. **Colors**: the `:root` variables at the top of `<style>` (`--brand`, `--accent`, etc.).
+5. **Initial data**: replace the `seed()` function with the client's students or leave it empty.
 
-## ملاحظات تقنية صادقة
+## Honest technical notes
 
-- البيانات محلية على جهاز واحد (localStorage)؛ لمزامنة عدة أجهزة يلزم النسخة السحابية (إضافة مدفوعة).
-- الحضور يُسجَّل لليوم الحالي فقط؛ أرشيف الحضور عبر الأيام إضافة ممكنة عند الطلب.
-- لا توجد كلمات سر في النسخة الأساسية؛ أي شخص يفتح الملف على الجهاز يرى البيانات.
+- Data is local to one device (localStorage); syncing multiple devices requires the cloud version (paid add-on).
+- Attendance is recorded for the current day only; an attendance archive across days is a possible add-on on request.
+- There are no passwords in the base version; anyone who opens the file on the device can see the data.
 
-## نص إعلان جاهز للبيع
+## Ready-to-use sales listing
 
-**العنوان:** سأصمم لك نظام إدارة مدرسة عربي: طلاب، أعداد، حضور وإحصائيات
+**Title:** I will build an Arabic school management system for you: students, grades, attendance, and statistics
 
-**الوصف:** برنامج عربي سهل لإدارة مدرستك أو معهدك من الهاتف أو الحاسوب: قائمة طلاب مع بحث وفلترة، أعداد ومعدلات وترتيب أوائل، تسجيل حضور يومي بضغطة واحدة، رسوم بيانية فورية، وتصدير Excel. أخصص اسم المدرسة والأقسام والمواد والألوان حسب طلبك، مع شرح كامل للاستعمال. جرّب النسخة التجريبية قبل الطلب.
+**Description:** An easy Arabic program to manage your school or institute from phone or desktop: a student list with search and filtering, grades, averages, and top-student ranking, daily attendance recording in one tap, instant charts, and Excel export. I customize the school name, classes, subjects, and colors to your request, with a full usage walkthrough. Try the demo before ordering.
 
-**التسليم:** يومان — **السعر:** 120$
+**Delivery:** 2 days — **Price:** $120
